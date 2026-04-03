@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user profile",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["displayName"]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "A game lobby/room",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "hostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished", "failed"] },
+        "customersServed": { "type": "number" },
+        "currentOrder": { 
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "hostId", "status", "customersServed"]
+    },
+    "RoomPlayer": {
+      "title": "RoomPlayer",
+      "description": "A player in a room",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "hunger": { "type": "number" },
+        "thirst": { "type": "number" },
+        "money": { "type": "number" },
+        "isDead": { "type": "boolean" }
+      },
+      "required": ["displayName", "hunger", "thirst", "money", "isDead"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Game rooms"
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayer" },
+      "description": "Players in a game room"
+    }
+  }
+}
